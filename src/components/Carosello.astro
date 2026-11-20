@@ -13,6 +13,7 @@ const { titolo, titoli, quadrate } = Astro.props;
 const { l, t } = i18n(Astro.params);
 // Tre copie: si parte da quella centrale e, a fine scorrimento, si salta di una copia. Il salto non si vede perché le copie sono identiche.
 const copie = [0, 1, 2];
+const posizione = (i: number) => t("posizione").replace("{i}", String(i)).replace("{n}", String(titoli.length));
 ---
 
 <section class="carosello flex flex-col gap-2" aria-roledescription={t("carosello")} aria-label={titolo}>
@@ -30,8 +31,11 @@ const copie = [0, 1, 2];
   <ul tabindex="0" aria-label={`${titolo}: ${t("titoli")}`} class="riga no-scrollbar rounded-2xl focus-visible:outline-offset-[-3px] -mx-(--card-pad) flex snap-x snap-mandatory scroll-px-(--card-pad) gap-4 overflow-x-auto overscroll-x-contain px-(--card-pad) pt-2 pb-4 md:-mx-12 md:scroll-px-12 md:px-12">
     {
       copie.map((copia) =>
-        titoli.map((v) => (
+        titoli.map((v, i) => (
           <li
+            role={copia === 1 ? "group" : undefined}
+            aria-roledescription={copia === 1 ? t("slide") : undefined}
+            aria-label={copia === 1 ? posizione(i + 1) : undefined}
             class:list={["carta flex shrink-0 snap-start flex-col gap-2", quadrate ? "w-[225px] md:w-[270px]" : "w-[150px] md:w-[180px]"]}
             aria-hidden={copia === 1 ? undefined : "true"}
             inert={copia !== 1}
@@ -50,6 +54,7 @@ const copie = [0, 1, 2];
       )
     }
   </ul>
+  <p class="annuncio sr-only" role="status" data-modello={t("posizione").replace("{n}", String(titoli.length))}></p>
 </section>
 
 <style>
@@ -88,6 +93,9 @@ const copie = [0, 1, 2];
     const n = carte.length / 3;
     const copia = () => carte[n].offsetLeft - carte[0].offsetLeft;
     const passo = () => carte[1].offsetLeft - carte[0].offsetLeft;
+    const annuncio = carosello.querySelector<HTMLElement>(".annuncio")!;
+    // Solo dopo un'azione dell'utente: annunciare al caricamento o a ogni salto di copia sarebbe rumore.
+    let daAnnunciare = false;
 
     // Tiene lo scorrimento dentro la copia centrale: fuori di lì salta di una copia intera.
     const riporta = () => {
@@ -95,6 +103,11 @@ const copie = [0, 1, 2];
       if (!c) return;
       if (riga.scrollLeft < c * 0.5) riga.scrollLeft += c;
       else if (riga.scrollLeft > c * 1.5) riga.scrollLeft -= c;
+      if (!daAnnunciare) return;
+      daAnnunciare = false;
+      const p = passo();
+      const primo = p ? (Math.round((riga.scrollLeft - c) / p) % n + n) % n : 0;
+      annuncio.textContent = annuncio.dataset.modello!.replace("{i}", String(primo + 1));
     };
     // La finestra è chiusa al caricamento: la riga si posiziona sulla copia centrale quando prende una larghezza.
     let pronta = false;
@@ -117,6 +130,7 @@ const copie = [0, 1, 2];
     for (const b of carosello.querySelectorAll<HTMLButtonElement>("[data-passo]"))
       b.addEventListener("click", () => {
         riporta();
+        daAnnunciare = true;
         riga.scrollBy({ left: Number(b.dataset.passo) * passo() * 2, behavior: animabile ? "smooth" : "instant" });
       });
   }

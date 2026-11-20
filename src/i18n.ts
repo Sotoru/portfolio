@@ -133,6 +133,8 @@ const ui = {
   carosello: { it: "carosello", en: "carousel", es: "carrusel", fr: "carrousel", de: "Karussell" },
   precedenti: { it: "precedenti", en: "previous", es: "anteriores", fr: "précédents", de: "vorherige" },
   successivi: { it: "successivi", en: "next", es: "siguientes", fr: "suivants", de: "nächste" },
+  slide: { it: "elemento", en: "slide", es: "elemento", fr: "élément", de: "Element" },
+  posizione: { it: "{i} di {n}", en: "{i} of {n}", es: "{i} de {n}", fr: "{i} sur {n}", de: "{i} von {n}" },
   titoli: { it: "titoli", en: "titles", es: "títulos", fr: "titres", de: "Titel" },
   copertinaDi: { it: "Copertina di", en: "Cover of", es: "Portada de", fr: "Couverture de", de: "Cover von" },
   anni: { it: "{n} anni", en: "{n} years", es: "{n} años", fr: "{n} ans", de: "{n} Jahre" },
