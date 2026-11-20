@@ -24,7 +24,7 @@ const { l, t } = i18n(Astro.params);
             data-lingua={x}
             aria-current={x === l ? "page" : undefined}
             title={nomiLingue[x]}
-            class="inline-flex min-h-6 min-w-8 items-center justify-center rounded-lg px-1.5 font-semibold uppercase underline-offset-2 opacity-80 hover:underline aria-[current=page]:bg-current/10 aria-[current=page]:opacity-100 aria-[current=page]:no-underline"
+            class="inline-flex min-h-11 min-w-11 items-center sm:min-h-6 sm:min-w-8 justify-center rounded-lg px-1.5 font-semibold uppercase underline-offset-2 opacity-80 hover:underline aria-[current=page]:bg-current/10 aria-[current=page]:opacity-100 aria-[current=page]:no-underline"
           >
             <span aria-hidden="true">{x}</span>
             <span class="sr-only">{nomiLingue[x]}</span>
