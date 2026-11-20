@@ -41,7 +41,7 @@ const barre: Barra[] = daPosare.map((b) => {
 });
 
 const periodo = (v: VoceTimeline) =>
-  fine(v) > v.da ? `${v.da} — ${fine(v)} · ${t("anni").replace("{n}", String(fine(v) - v.da + 1))}` : undefined;
+  fine(v) > v.da ? `${v.da}–${fine(v)} · ${t("anni").replace("{n}", String(fine(v) - v.da + 1))}` : undefined;
 ---
 
 <div class="timeline grid gap-x-3 gap-y-4 md:gap-x-4" style={`grid-template-columns:auto repeat(${binari.length},6px) minmax(0,1fr)`}>
