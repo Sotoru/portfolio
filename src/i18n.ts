@@ -23,6 +23,7 @@ const ui = {
   },
   riprova: { it: "Riprova", en: "Try again", es: "Reintentar", fr: "Réessayer", de: "Erneut versuchen" },
   tornaHome: { it: "Torna alla home", en: "Back to home", es: "Volver al inicio", fr: "Retour à l’accueil", de: "Zur Startseite" },
+  saltaContenuto: { it: "Vai al contenuto", en: "Skip to content", es: "Ir al contenido", fr: "Aller au contenu", de: "Zum Inhalt springen" },
   homeTitolo: { it: "Paolo Laddomada · Portfolio", en: "Paolo Laddomada · Portfolio", es: "Paolo Laddomada · Portafolio", fr: "Paolo Laddomada · Portfolio", de: "Paolo Laddomada · Portfolio" },
   homeDescrizione: {
     it: "Portfolio di Paolo Laddomada, Front End Developer.",

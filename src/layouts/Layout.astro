@@ -15,7 +15,7 @@ interface Props {
   fondo?: string;
 }
 const { title, description, fondo, pagina = "", noindex = false } = Astro.props;
-const { l } = i18n(Astro.params);
+const { l, t } = i18n(Astro.params);
 // I social vogliono un URL assoluto: serve `site` in astro.config, altrimenti resta relativo.
 const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
 ---
@@ -80,6 +80,11 @@ const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
     <slot name="head" />
   </head>
   <body class="bg-(--fondo,var(--color-canvas))" style={fondo}>
+    <a
+      href="#contenuto"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-2xl focus:bg-brand focus:px-4 focus:py-3 focus:font-semibold focus:text-on-brand"
+      >{t("saltaContenuto")}</a
+    >
     <slot />
     <Footer pagina={pagina} />
     <script>

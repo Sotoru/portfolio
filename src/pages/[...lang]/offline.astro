@@ -12,7 +12,7 @@ const { l, t } = i18n(Astro.params);
 
 <!-- La mostra il service worker quando una pagina mai visitata non si può scaricare. -->
 <Layout title={`${t("offlineTitolo")} · Paolo Laddomada`} description={t("offlineTesto")} pagina="offline/" noindex>
-  <main class="mx-auto flex min-h-[70svh] max-w-[560px] flex-col items-center justify-center gap-6 px-(--page-x) pt-(--page-top) text-center text-brand-ink">
+  <main id="contenuto" class="mx-auto flex min-h-[70svh] max-w-[560px] flex-col items-center justify-center gap-6 px-(--page-x) pt-(--page-top) text-center text-brand-ink">
     <span class="flex size-16 items-center justify-center rounded-3xl bg-brand-surface">
       <Icon name="ph:wifi-slash" aria-hidden="true" class="size-8" />
     </span>

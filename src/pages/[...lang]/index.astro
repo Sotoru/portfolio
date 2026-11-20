@@ -24,7 +24,7 @@ const [primo, ...altri] = progetti;
       <SelettoreTema />
     </header>
 
-    <main class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12">
+    <main id="contenuto" class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12">
       <div data-reveal class="grid lg:col-span-4"><Profilo /></div>
       {primo && <div data-reveal class="grid sm:row-span-2 lg:col-span-8 lg:row-span-2"><CardProgetto progetto={primo} grande /></div>}
       {altri.map((p) => <div data-reveal class="grid lg:col-span-4"><CardProgetto progetto={p} /></div>)}

@@ -5,7 +5,7 @@ const parole = tutte[i18n(Astro.params).l];
 const [prima] = parole;
 ---
 
-<h1
+<p
   class="etichetta font-display flex h-12 shrink-0 items-center overflow-hidden rounded-3xl bg-brand px-6 text-[24px] leading-7 font-bold tracking-[-1.08px] text-on-brand"
   data-parole={JSON.stringify(parole.map((p) => p.slice(1)))}
 >
@@ -14,7 +14,7 @@ const [prima] = parole;
     <span>{prima[0]}</span>
     <span class="resto flex">{[...prima.slice(1)].map((l) => <span class="inline-block">{l}</span>)}</span>
   </span>
-</h1>
+</p>
 
 
 <script>
