@@ -4,7 +4,7 @@ import { inView, spring, stagger } from "motion";
 // Ingresso dal basso, una volta sola per elemento. Gli elementi che entrano nello stesso frame partono in sequenza.
 const root = document.documentElement;
 if (root.classList.contains("reveal")) {
-  root.dataset.motion = "on";
+  root.dataset.rivela = "on";
   let coda: Element[] = [];
   const entra = () => {
     animate(

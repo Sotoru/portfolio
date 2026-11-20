@@ -90,16 +90,16 @@ const colonna = "mx-auto w-[min(var(--content-max),100%_-_2*var(--page-x))]";
           </a>
         </nav>
 
-        <header data-reveal class="flex min-h-(--hero-h) flex-col items-center justify-center gap-6 px-(--inner-x) py-(--hero-y) text-center">
+        <header class="entra flex min-h-(--hero-h) flex-col items-center justify-center gap-6 px-(--inner-x) py-(--hero-y) text-center">
           {
             data.logoConNome ? (
               <h1 class="flex flex-col items-center gap-4 md:flex-row md:gap-6">
-                <img src={data.logo.src} width={data.logo.width} height={data.logo.height} alt="" class="size-(--ygo-mark)" />
+                <img src={data.logo.src} width={data.logo.width} height={data.logo.height} alt="" fetchpriority="high" class="size-(--ygo-mark)" />
                 <span class="text-(length:--ygo-name) leading-(--ygo-name-lh) font-semibold tracking-[-0.035em]">{data.nome}</span>
               </h1>
             ) : (
               <h1>
-                <img src={data.logo.src} width={data.logo.width} height={data.logo.height} alt={data.nome} class="h-auto w-(--pp-logo)" />
+                <img src={data.logo.src} width={data.logo.width} height={data.logo.height} alt={data.nome} fetchpriority="high" class="h-auto w-(--pp-logo)" />
               </h1>
             )
           }

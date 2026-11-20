@@ -25,6 +25,7 @@ const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#EFF2FB" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#050A14" media="(prefers-color-scheme: dark)" />
     <script is:inline define:vars={{ lingue, l, pagina }}>
@@ -70,11 +71,17 @@ const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
     <Font cssVariable="--font-poppins" preload />
     <Font cssVariable="--font-inter" />
     <script is:inline>
-      // Nasconde gli elementi da rivelare solo se l'animazione partirà; se lo script non arriva entro 3 s, si mostra tutto.
+      // Nasconde gli elementi da rivelare solo se l'animazione partirà. Dopo 3 s: senza script si mostra tutto;
+      // con lo script, si mostra comunque quello già sullo schermo, nel caso inView non sia mai scattato.
       if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
         const r = document.documentElement;
         r.classList.add("reveal");
-        setTimeout(() => r.dataset.motion || r.classList.remove("reveal"), 3000);
+        setTimeout(() => {
+          if (!r.dataset.rivela) return r.classList.remove("reveal");
+          document.querySelectorAll("[data-reveal]").forEach((e) => {
+            if (e.getBoundingClientRect().top < innerHeight) e.style.opacity = "1";
+          });
+        }, 3000);
       }
     </script>
     <slot name="head" />
