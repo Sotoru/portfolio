@@ -68,7 +68,7 @@ const { l, t } = i18n(Astro.params);
    * Il desktop si muove di meno, così il telefono gli scorre sopra.
    */
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
+    @supports (animation-timeline: view()) and (animation-range: entry) {
       .schermo-mobile {
         animation: sale linear both;
       }

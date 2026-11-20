@@ -31,7 +31,7 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
+    @supports (animation-timeline: scroll()) and (animation-range: 0 100%) {
       /* richiudi senza fill all'indietro: prima del suo intervallo non copre espandi. */
       .superficie {
         animation:
@@ -46,7 +46,7 @@
           calc(100% - var(--corsa)) 100%;
       }
     }
-    @supports not (animation-timeline: scroll()) {
+    @supports not ((animation-timeline: scroll()) and (animation-range: 0 100%)) {
       .superficie {
         clip-path: inset(0 calc(var(--gutter) * (1 - var(--p, 0))) round calc(var(--frame-radius) * (1 - var(--p, 0))));
       }
