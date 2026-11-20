@@ -9,6 +9,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "test": "node --test",
+    "test:coverage": "COPERTURA=.coverage node --test",
     "shots": "node scripts/shots.mjs",
     "astro": "astro",
     "icone": "node scripts/icone.mjs"
