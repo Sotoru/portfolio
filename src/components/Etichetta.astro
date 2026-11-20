@@ -50,12 +50,24 @@ const [prima] = parole;
     );
   };
 
-  // Ferma in background e con "Riduci movimento": la parola resta Portfolio.
+  // Un giro di tutte le parole e si ferma su Portfolio (niente movimento infinito); col mouse sopra ne fa un altro.
+  // Il giro automatico sta sotto i 5 s: oltre, un movimento partito da solo richiede un controllo per fermarlo (WCAG 2.2.2).
+  // Ferma in background e con "Riduci movimento".
+  let timer = 0;
+  const giro = () => {
+    if (timer || document.hidden) return;
+    timer = window.setInterval(() => {
+      cambia();
+      if (indice === 0) ferma();
+    }, 1100);
+  };
+  const ferma = () => {
+    clearInterval(timer);
+    timer = 0;
+  };
   if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    let timer = setInterval(cambia, 3200);
-    document.addEventListener("visibilitychange", () => {
-      clearInterval(timer);
-      if (!document.hidden) timer = setInterval(cambia, 3200);
-    });
+    giro();
+    etichetta.addEventListener("pointerenter", giro);
+    document.addEventListener("visibilitychange", () => (document.hidden ? ferma() : indice && giro()));
   }
 </script>
