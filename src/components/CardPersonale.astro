@@ -21,7 +21,8 @@ const colori = carriera ? "bg-brand-surface text-brand-ink" : "bg-brand-deep tex
   <button
     type="button"
     aria-haspopup="dialog"
-    aria-controls={`dialogo-${tipo}`}
+    commandfor={`dialogo-${tipo}`}
+    command="show-modal"
     class:list={["apri group flex items-center gap-4 rounded-(--frame-radius) px-5 py-4 text-left lg:gap-5 lg:px-6 lg:py-5", colori]}
   >
     <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-current/10">
@@ -40,7 +41,7 @@ const colori = carriera ? "bg-brand-surface text-brand-ink" : "bg-brand-deep tex
     />
   </button>
 
-  <dialog id={`dialogo-${tipo}`} aria-labelledby={`dialogo-${tipo}-titolo`} class:list={["dialogo", colori]}>
+  <dialog id={`dialogo-${tipo}`} closedby="any" aria-labelledby={`dialogo-${tipo}-titolo`} class:list={["dialogo", colori]}>
     <div class="maniglia" aria-hidden="true"></div>
     <div class="flex flex-col gap-8 p-(--card-pad) md:p-12">
       <div class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
@@ -92,6 +93,9 @@ const colori = carriera ? "bg-brand-surface text-brand-ink" : "bg-brand-deep tex
     }
   }
   .dialogo::backdrop {
+    /* Senza queste, lo scroll sopra lo sfondo scorre la pagina sotto: ::backdrop non è un contenitore di scroll. */
+    overflow: hidden;
+    overscroll-behavior: contain;
     background: rgb(20 30 60 / 0);
     transition:
       background 220ms ease-out,
@@ -189,13 +193,22 @@ const colori = carriera ? "bg-brand-surface text-brand-ink" : "bg-brand-deep tex
 </style>
 
 <script>
-  document.querySelectorAll<HTMLElement>(".personale").forEach((el) => {
-    const apri = el.querySelector<HTMLButtonElement>(".apri")!;
-    const dialogo = el.querySelector<HTMLDialogElement>("dialog")!;
-    apri.addEventListener("click", () => dialogo.showModal());
-    // Click sullo sfondo scurito: chiude. Il click dentro il foglio ha come target un suo figlio, non il dialog.
-    dialogo.addEventListener("click", (e) => e.target === dialogo && dialogo.close());
-    dialogo.addEventListener("close", () => apri.focus({ preventScroll: true }));
+  // Apertura con commandfor/command="show-modal": il polyfill serve solo a chi non ha gli Invoker Commands (Safari < 26.2).
+  if (!("commandForElement" in HTMLButtonElement.prototype)) import("invokers-polyfill");
+
+  const fuori = (e: PointerEvent, d: HTMLDialogElement) => {
+    const r = d.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+
+  document.querySelectorAll<HTMLDialogElement>(".personale dialog").forEach((dialogo) => {
+    // closedby="any" chiude al click sullo sfondo; Safari non lo supporta ancora, lì lo fa questo.
+    // Conta la posizione, non il target: anche il padding del <dialog> ha il dialog come target.
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let premutoFuori = false;
+      dialogo.addEventListener("pointerdown", (e) => { premutoFuori = fuori(e, dialogo); });
+      dialogo.addEventListener("pointerup", (e) => { if (premutoFuori && fuori(e, dialogo)) dialogo.close(); });
+    }
 
     // Su mobile il foglio si chiude anche trascinandolo verso il basso dalla parte alta.
     let inizio = 0;
