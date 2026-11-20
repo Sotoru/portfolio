@@ -93,7 +93,14 @@ const { l, t } = i18n(Astro.params);
       if (carica) carica.style.opacity = "0";
     });
 
-    const seleziona = (tab: HTMLButtonElement, focus = false) => {
+    // Solo scroll orizzontale della lista su mobile: scrollIntoView sposterebbe anche la pagina.
+    const inVista = (tab: HTMLButtonElement) => {
+      if (tab.offsetLeft < lista.scrollLeft || tab.offsetLeft + tab.offsetWidth > lista.scrollLeft + lista.clientWidth) {
+        lista.scrollLeft = tab.offsetLeft - (lista.clientWidth - tab.offsetWidth) / 2;
+      }
+    };
+
+    const seleziona = (tab: HTMLButtonElement) => {
       if (tab.getAttribute("aria-selected") === "true") return;
       tabs.forEach((t) => {
         const attivo = t === tab;
@@ -102,11 +109,7 @@ const { l, t } = i18n(Astro.params);
       });
       pannello.setAttribute("aria-labelledby", tab.id);
       cornice.style.height = `${tab.dataset.altezza}px`;
-      if (focus) tab.focus({ preventScroll: true });
-      // Solo scroll orizzontale della lista su mobile: scrollIntoView sposterebbe anche la pagina.
-      if (tab.offsetLeft < lista.scrollLeft || tab.offsetLeft + tab.offsetWidth > lista.scrollLeft + lista.clientWidth) {
-        lista.scrollLeft = tab.offsetLeft - (lista.clientWidth - tab.offsetWidth) / 2;
-      }
+      inVista(tab);
       if (apri) apri.href = tab.dataset.href!;
       if (iframe && tab.dataset.src) {
         iframe.style.opacity = "0";
@@ -125,7 +128,12 @@ const { l, t } = i18n(Astro.params);
         const fine = { Home: 0, End: tabs.length - 1 }[e.key];
         if (passo === undefined && fine === undefined) return;
         e.preventDefault();
-        seleziona(tabs[fine ?? (i + passo! + tabs.length) % tabs.length], true);
+        // Le frecce spostano solo il focus; si seleziona con click, Invio o Spazio.
+        // Ogni selezione carica una story nell'iframe e cambia l'altezza del pannello: non va fatto a ogni tasto.
+        const prossimo = tabs[fine ?? (i + passo! + tabs.length) % tabs.length];
+        tabs.forEach((t) => (t.tabIndex = t === prossimo ? 0 : -1));
+        prossimo.focus({ preventScroll: true });
+        inVista(prossimo);
       });
     });
     // L'iframe parte solo quando è sullo schermo: alcune story spostano il focus al caricamento,
