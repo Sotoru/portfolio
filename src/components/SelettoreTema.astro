@@ -71,13 +71,18 @@ const scelte = [
     });
   };
   const applica = (tema: string) => {
-    if (tema === "sistema") {
-      delete radice.dataset.tema;
-      localStorage.removeItem("tema");
-    } else {
-      radice.dataset.tema = tema;
-      localStorage.setItem("tema", tema);
-    }
+    if (tema === "sistema") delete radice.dataset.tema;
+    else radice.dataset.tema = tema;
+    // Storage bloccato (navigazione privata, cookie disattivati): il tema vale comunque per questa pagina.
+    try {
+      if (tema === "sistema") localStorage.removeItem("tema");
+      else localStorage.setItem("tema", tema);
+    } catch {}
+    // La barra del browser segue la scelta subito, non solo al prossimo caricamento. I due meta sono chiaro, scuro.
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m, i) => {
+      m.media = tema === "sistema" ? `(prefers-color-scheme: ${i ? "dark" : "light"})` : "all";
+      m.content = (tema === "sistema" ? i === 1 : tema === "scuro") ? "#050A14" : "#EFF2FB";
+    });
     mostra(tema);
   };
 
