@@ -30,6 +30,7 @@ const ui = {
     de: "Diese Adresse gibt es nicht oder sie wurde verschoben. Alle Projekte findest du auf der Startseite.",
   },
   riprova: { it: "Riprova", en: "Try again", es: "Reintentar", fr: "Réessayer", de: "Erneut versuchen" },
+  scrivimi: { it: "Oppure scrivimi", en: "Or email me", es: "O escríbeme", fr: "Ou écris-moi", de: "Oder schreib mir" },
   tornaHome: { it: "Torna alla home", en: "Back to home", es: "Volver al inicio", fr: "Retour à l’accueil", de: "Zur Startseite" },
   saltaContenuto: { it: "Vai al contenuto", en: "Skip to content", es: "Ir al contenido", fr: "Aller au contenu", de: "Zum Inhalt springen" },
   homeTitolo: { it: "Paolo Laddomada · Portfolio", en: "Paolo Laddomada · Portfolio", es: "Paolo Laddomada · Portafolio", fr: "Paolo Laddomada · Portfolio", de: "Paolo Laddomada · Portfolio" },
