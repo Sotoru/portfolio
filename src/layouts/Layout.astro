@@ -19,7 +19,7 @@ interface Props {
 const { title, description, fondo, pagina = "", noindex = false, tradotta = true } = Astro.props;
 const { l, t } = i18n(Astro.params);
 // I social vogliono un URL assoluto: serve `site` in astro.config, altrimenti resta relativo.
-const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
+const og = new URL("/og.png", Astro.site).href;
 ---
 
 <!doctype html>
@@ -58,8 +58,8 @@ const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    {tradotta && lingue.map((x) => <link rel="alternate" hreflang={x} href={indirizzo(x, pagina)} />)}
-    {tradotta && <link rel="alternate" hreflang="x-default" href={indirizzo("it", pagina)} />}
+    {tradotta && lingue.map((x) => <link rel="alternate" hreflang={x} href={new URL(indirizzo(x, pagina), Astro.site)} />)}
+    {tradotta && <link rel="alternate" hreflang="x-default" href={new URL(indirizzo("it", pagina), Astro.site)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href={indirizzo(l, "manifest.webmanifest")} />
