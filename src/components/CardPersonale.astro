@@ -10,7 +10,8 @@ interface Props {
 const { tipo } = Astro.props;
 const { t } = i18n(Astro.params);
 
-// --attenua: sul blu medio il testo all'80% scende sotto 4.5:1, quindi lì resta pieno.
+// --attenua: sul blu medio il testo all’80% scende sotto 4.5:1, quindi lì resta pieno.
+// --focus solo nel dialog: l’anello di default è brand-ink, che sui fondi blu scende sotto 3:1 (su brand-deep sparisce). La card resta sul fondo pagina, dove brand-ink va bene.
 const varianti = {
   carriera: { sezioni: datiCarriera, icona: "ph:briefcase", moto: "oscilla", colori: "bg-brand-surface text-brand-ink" },
   extra: { sezioni: datiExtra, icona: "ph:sparkle", moto: "brilla", colori: "bg-brand-deep text-on-brand" },
@@ -46,7 +47,7 @@ const sotto = t(`${tipo}Sotto`);
     />
   </button>
 
-  <dialog id={`dialogo-${tipo}`} closedby="any" aria-labelledby={`dialogo-${tipo}-titolo`} class:list={["dialogo", colori]}>
+  <dialog id={`dialogo-${tipo}`} closedby="any" aria-labelledby={`dialogo-${tipo}-titolo`} class:list={["dialogo", colori, tipo !== "carriera" && "[--focus:var(--color-on-brand)]"]}>
     <div class="maniglia" aria-hidden="true"></div>
     <div class="flex flex-col gap-8 p-(--card-pad) md:p-12">
       <div class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
