@@ -1,0 +1,237 @@
+---
+// Stesso impianto delle pagine progetto, ma i tre plugin stanno in un'unica pagina: una sezione per plugin.
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Layout from "../../layouts/Layout.astro";
+import Lettering from "../../components/Lettering.astro";
+import Superficie from "../../components/Superficie.astro";
+import IndiceSezioni from "../../components/IndiceSezioni.astro";
+import DesignMd from "../../assets/progetti/orca-plugins/designmd.svg";
+import Fallow from "../../assets/progetti/orca-plugins/fallow.svg";
+import VersionLens from "../../assets/progetti/orca-plugins/versionlens.svg";
+import { orca } from "../../data/orca";
+import { i18n, indirizzo, lingueEstere, tr } from "../../i18n";
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, ...lingueEstere.map((lang) => ({ params: { lang } }))];
+}
+
+const { l, t } = i18n(Astro.params);
+const home = indirizzo(l, "#orca-plugins");
+const [prossimo] = (await getCollection("progetti")).sort((a, b) => a.data.ordine - b.data.ordine);
+
+const sezioni = [
+  { id: "panoramica", nome: t("panoramica"), titolo: tr(orca.panoramica.titolo, l) },
+  ...orca.plugin.map((p) => ({ id: p.id, nome: p.nome, titolo: tr(p.titolo, l) })),
+];
+
+// Colori del portfolio: i plugin usano lo stesso blu nelle loro copertine.
+const tema = [
+  "--primary:var(--color-brand)",
+  "--on-primary:var(--color-on-brand)",
+  "--secondary:var(--color-brand-top)",
+  "--on-secondary:var(--color-brand-ink)",
+  "--ink:var(--color-brand-ink)",
+  "--muted:var(--color-brand-ink)",
+  "--paper:var(--color-canvas)",
+  "--focus:var(--color-on-brand)",
+  "--fondo:var(--color-canvas)",
+  "--attivo:var(--color-on-brand)",
+  "--on-attivo:var(--color-brand)",
+  // Velo scuro, non bianco: il bianco all'8% sul blu porta il testo a 4.4:1, il nero al 10% a 6:1.
+  "--velo:rgb(0 0 0 / 0.1)",
+  "--velo-hover:rgb(0 0 0 / 0.16)",
+].join(";");
+const colonna = "mx-auto w-[min(var(--content-max),100%_-_2*var(--page-x))]";
+const pc = prossimo && (prossimo.data.coloriScuri ?? prossimo.data.colori);
+---
+
+<Layout title={`${orca.nome} · Paolo Laddomada`} description={tr(orca.descrizione, l)} fondo={tema} pagina="orca-plugins/">
+  <main id="contenuto" style={tema} class="pt-(--page-top)">
+    <div class:list={[colonna, "relative h-(--display-box)"]}>
+      <Lettering
+        testo={tr(orca.titolo, l)}
+        sopra="light-dark(var(--primary), var(--on-primary))"
+        sotto="var(--color-canvas)"
+        class="bottom-0 left-(--inner-x) text-(length:--display)"
+      />
+    </div>
+
+    <div class="relative">
+      <Superficie />
+
+      <div class:list={[colonna, "relative text-on-primary"]}>
+        <nav aria-label={t("navigazione")} class="testata flex items-center justify-between gap-4 px-(--inner-x) pt-(--section-y)">
+          <a
+            href={home}
+            aria-label={t("tornaIndietro")}
+            class="flex size-12 items-center justify-center rounded-2xl bg-secondary text-on-secondary hover:brightness-95 active:brightness-90"
+          >
+            <Icon name="ph:arrow-left" aria-hidden="true" class="size-5" />
+          </a>
+        </nav>
+
+        <header class="entra flex min-h-(--hero-h) flex-col items-center justify-center gap-6 px-(--inner-x) py-(--hero-y) text-center">
+          <h1 class="flex flex-col items-center gap-4 md:flex-row md:gap-6">
+            <span aria-hidden="true" class="flex">
+              <DesignMd class="size-(--ygo-mark) rotate-[-8deg]" />
+              <Fallow class="-mx-4 size-(--ygo-mark)" />
+              <VersionLens class="size-(--ygo-mark) rotate-[8deg]" />
+            </span>
+            <span class="text-(length:--ygo-name) leading-(--ygo-name-lh) font-semibold tracking-[-0.035em]">{orca.nome}</span>
+          </h1>
+          <p class="text-body max-w-[680px]">{tr(orca.descrizione, l)}</p>
+        </header>
+
+        <IndiceSezioni sezioni={sezioni} indietro={home} testata=".testata" />
+
+        {
+          sezioni.map((s, i) => {
+            const p = orca.plugin.find((x) => x.id === s.id);
+            return (
+              <section
+                data-reveal
+                id={s.id}
+                tabindex="-1"
+                aria-labelledby={`${s.id}-titolo`}
+                class:list={["flex scroll-mt-20 flex-col gap-6 px-(--inner-x) py-(--section-y) outline-none", { coda: i === sezioni.length - 1 }]}
+              >
+                <div class="flex flex-col gap-3">
+                  <p class="text-eyebrow">{s.nome}</p>
+                  <h2 id={`${s.id}-titolo`} class="text-h2">{s.titolo}</h2>
+                </div>
+
+                {p ? (
+                  <div class="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+                    <div class="flex min-w-0 flex-col gap-6">
+                      <p class="text-body max-w-[760px]">{tr(p.testo, l)}</p>
+                      <figure class="installa flex max-w-[560px] flex-col gap-3 rounded-(--card-radius) bg-(--velo) p-4">
+                        <figcaption class="flex flex-col gap-1">
+                          <span class="text-ui flex items-center gap-2">
+                            <Icon name="ph:terminal-window" aria-hidden="true" class="size-5" />
+                            {t("installaTitolo")}
+                          </span>
+                          <span class="text-caption opacity-80">{t("installaNota")}</span>
+                        </figcaption>
+                        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl bg-black/25 py-2 pr-2 pl-4">
+                          <code class="text-caption min-w-0 font-mono [overflow-wrap:anywhere]">
+                            <span aria-hidden="true" class="opacity-60 select-none">$ </span><span class="comando">{p.installa}</span>
+                          </code>
+                          <button
+                            type="button"
+                            class="copia text-ui flex h-11 shrink-0 items-center gap-1.5 rounded-lg bg-on-primary px-3 text-primary hover:brightness-95 sm:h-9"
+                            data-copiato={t("copiata")}
+                          >
+                            <Icon name="ph:copy" aria-hidden="true" class="size-4" />
+                            <span class="etichetta">{t("copia")}</span>
+                            <span class="sr-only">{p.nome}</span>
+                          </button>
+                        </div>
+                      </figure>
+                      <a href={p.repo} class="text-ui flex h-10 items-center gap-1.5 self-start rounded-xl bg-(--velo) px-4 hover:bg-(--velo-hover)">
+                        Repository <Icon name="ph:arrow-up-right" aria-hidden="true" class="size-4" />
+                      </a>
+                    </div>
+                    {/* Il pannello vero, come lo disegna Orca nella sidebar destra: alto e stretto. */}
+                    <Image
+                      src={p.immagine}
+                      alt={`${p.nome}: ${t("pannelloOrca")}`}
+                      widths={[320, 640, 1040]}
+                      sizes="(min-width: 768px) 320px, 86vw"
+                      class="pannello attenua mx-auto block h-auto w-full max-w-[320px] rounded-(--card-radius)"
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <p class="text-body max-w-[760px]">{tr(orca.panoramica.testo, l)}</p>
+                    <p class="text-ui">{orca.panoramica.stack}</p>
+                    <ul class="flex flex-wrap gap-2">
+                      <li>
+                        <a href="https://www.onorca.dev" class="text-ui flex h-10 items-center gap-1.5 rounded-xl bg-(--velo) px-4 hover:bg-(--velo-hover)">
+                          Orca <Icon name="ph:arrow-up-right" aria-hidden="true" class="size-4" />
+                        </a>
+                      </li>
+                    </ul>
+                  </>
+                )}
+              </section>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    {
+      prossimo && pc && (
+        <nav data-reveal aria-label={t("prossimo")} class:list={[colonna, "pt-(--page-gap)"]}>
+          <a
+            href={indirizzo(l, `${prossimo.id}/`)}
+            style={`background:light-dark(${prossimo.data.colori.primary}, ${pc.primary});color:light-dark(${prossimo.data.colori.onPrimary}, ${pc.onPrimary})`}
+            class="prossimo flex h-(--prossimo-h) flex-col justify-center gap-3 rounded-(--frame-radius) px-(--inner-x)"
+          >
+            <span class="text-eyebrow">{t("prossimo")}</span>
+            <span class="text-h2 flex items-center gap-2">
+              {tr(prossimo.data.titolo, l)}
+              <Icon name="ph:arrow-right" aria-hidden="true" class="freccia size-[0.8em]" />
+            </span>
+            <span class="text-caption">{prossimo.data.home.prodotto}</span>
+          </a>
+        </nav>
+      )
+    }
+  </main>
+</Layout>
+
+<script>
+  // Copia il comando e per un attimo mostra "Copiata" nel pulsante; il testo cambia dentro un bottone, che i lettori di schermo annunciano al focus.
+  for (const b of document.querySelectorAll<HTMLButtonElement>(".copia")) {
+    const etichetta = b.querySelector<HTMLElement>(".etichetta")!;
+    const testo = etichetta.textContent;
+    let timer = 0;
+    b.addEventListener("click", async () => {
+      const comando = b.closest(".installa")!.querySelector(".comando")!.textContent!;
+      try {
+        await navigator.clipboard.writeText(comando);
+      } catch {
+        return;
+      }
+      etichetta.textContent = b.dataset.copiato!;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (etichetta.textContent = testo), 1800);
+    });
+  }
+</script>
+
+<style>
+  main {
+    --prossimo-h: 176px;
+  }
+  @media (min-width: 768px) {
+    main {
+      --prossimo-h: 196px;
+    }
+  }
+  .coda {
+    min-height: calc(100svh - 80px - var(--page-gap) - var(--prossimo-h) - var(--page-bottom));
+  }
+  /* Come gli schermi delle pagine progetto, più un filo per staccare il grigio di Orca dal blu: ombra solo sotto, tinta col blu scurito. */
+  .pannello {
+    box-shadow:
+      0 32px 40px -28px color-mix(in srgb, var(--primary), black 55%),
+      0 10px 16px -10px color-mix(in srgb, var(--primary), black 40%);
+    outline: 1px solid rgb(255 255 255 / 0.12);
+    outline-offset: -1px;
+  }
+  .prossimo .freccia {
+    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .prossimo:hover .freccia {
+      transform: translateX(4px);
+    }
+  }
+  .prossimo:focus-visible .freccia {
+    transform: translateX(4px);
+  }
+</style>

@@ -140,6 +140,22 @@ const ui = {
   copertinaDi: { it: "Copertina di", en: "Cover of", es: "Portada de", fr: "Couverture de", de: "Cover von" },
   anni: { it: "{n} anni", en: "{n} years", es: "{n} años", fr: "{n} ans", de: "{n} Jahre" },
   tecnologie: { it: "Tecnologie", en: "Technologies", es: "Tecnologías", fr: "Technologies", de: "Technologien" },
+  installaTitolo: { it: "Installa in Orca", en: "Install in Orca", es: "Instalar en Orca", fr: "Installer dans Orca", de: "In Orca installieren" },
+  installaNota: {
+    it: "Incolla il comando in un terminale: Orca chiede di approvare il plugin, poi lo trovi nella sidebar.",
+    en: "Paste the command into a terminal: Orca asks you to approve the plugin, then it shows up in the sidebar.",
+    es: "Pega el comando en una terminal: Orca te pide aprobar el plugin y luego aparece en la barra lateral.",
+    fr: "Collez la commande dans un terminal : Orca vous demande d’approuver le plugin, puis il apparaît dans la barre latérale.",
+    de: "Füge den Befehl in ein Terminal ein: Orca fragt nach deiner Freigabe, danach erscheint das Plugin in der Seitenleiste.",
+  },
+  copia: { it: "Copia", en: "Copy", es: "Copiar", fr: "Copier", de: "Kopieren" },
+  pannelloOrca: {
+    it: "il pannello nella sidebar di Orca",
+    en: "the panel in Orca’s sidebar",
+    es: "el panel en la barra lateral de Orca",
+    fr: "le panneau dans la barre latérale d’Orca",
+    de: "das Panel in Orcas Seitenleiste",
+  },
   web: { it: "Web", en: "Web", es: "Web", fr: "Web", de: "Web" },
   mobile: { it: "Mobile", en: "Mobile", es: "Móvil", fr: "Mobile", de: "Mobil" },
 } satisfies Record<string, Record<Lingua, string>>;

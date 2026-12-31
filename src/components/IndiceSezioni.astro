@@ -13,6 +13,7 @@ const { sezioni, indietro, testata } = Astro.props;
 const { t } = i18n(Astro.params);
 ---
 
+<!-- --velo / --velo-hover: le pagine su un blu medio le scuriscono, perché un velo bianco lì abbassa il contrasto sotto 4.5:1. -->
 <nav data-reveal aria-label={t("sezioniProgetto")} data-testata={testata} class="riga-sezioni sticky top-0 z-20 bg-primary py-4">
   <a
     href={indietro}
@@ -30,7 +31,7 @@ const { t } = i18n(Astro.params);
           <a
             href={`#${s.id}`}
             aria-current={i === 0 ? "true" : undefined}
-            class="text-ui relative z-10 flex h-12 items-center rounded-2xl bg-white/8 px-6 whitespace-nowrap transition-colors duration-200 hover:bg-white/14 aria-[current=true]:bg-(--attivo) aria-[current=true]:text-(--on-attivo)"
+            class="text-ui relative z-10 flex h-12 items-center rounded-2xl bg-(--velo,rgb(255_255_255/0.08)) px-6 whitespace-nowrap transition-colors duration-200 hover:bg-(--velo-hover,rgb(255_255_255/0.14)) aria-[current=true]:bg-(--attivo) aria-[current=true]:text-(--on-attivo)"
           >
             {s.nome}
           </a>

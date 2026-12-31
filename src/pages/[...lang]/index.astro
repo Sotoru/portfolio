@@ -28,6 +28,8 @@ const [primo, ...altri] = progetti;
       <div class="entra grid lg:col-span-4"><Profilo /></div>
       {primo && <div class="entra grid sm:row-span-2 lg:col-span-8 lg:row-span-2"><CardProgetto progetto={primo} grande /></div>}
       {altri.map((p) => <div data-reveal class="grid lg:col-span-4"><CardProgetto progetto={p} /></div>)}
+      {/* A tutta larghezza: chiude la riga lasciata libera dalla card grande. */}
+      <div data-reveal class="grid sm:col-span-2 lg:col-span-12"><CardProgetto /></div>
     </main>
 
   </div>
