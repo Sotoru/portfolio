@@ -1,0 +1,42 @@
+# Pubblica la build su sotoru.github.io: un sito utente sta alla radice, quindi i percorsi assoluti del sito restano validi.
+# PAGES_DEPLOY_KEY è la chiave privata di una deploy key con scrittura sul repo Sotoru/sotoru.github.io.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Spinge dist/ su sotoru.github.io
+        env:
+          CHIAVE: ${{ secrets.PAGES_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh && echo "$CHIAVE" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+          cd dist
+          # Senza, Pages passa i file a Jekyll, che scarta le cartelle che iniziano con "_" come _astro/.
+          touch .nojekyll
+          git init -q -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build di ${GITHUB_SHA::7}"
+          git push -f git@github.com:Sotoru/sotoru.github.io.git main
