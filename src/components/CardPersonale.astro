@@ -1,20 +1,25 @@
 ---
 import { Icon } from "astro-icon/components";
-import { carriera as datiCarriera, extra as datiExtra } from "../data/personale";
+import { carriera as datiCarriera, extra as datiExtra, setup as datiSetup } from "../data/personale";
 import ContenutoPersonale from "./ContenutoPersonale.astro";
 import { i18n } from "../i18n";
 
 interface Props {
-  tipo: "carriera" | "extra";
+  tipo: "carriera" | "extra" | "setup";
 }
 const { tipo } = Astro.props;
-const carriera = tipo === "carriera";
 const { t } = i18n(Astro.params);
 
-const sezioni = carriera ? datiCarriera : datiExtra;
-const titolo = carriera ? t("carriera") : t("extra");
-const sopra = carriera ? t("carrieraSopra") : t("extraSopra");
-const colori = carriera ? "bg-brand-surface text-brand-ink" : "bg-brand-deep text-on-brand";
+// --attenua: sul blu medio il testo all'80% scende sotto 4.5:1, quindi lì resta pieno.
+const varianti = {
+  carriera: { sezioni: datiCarriera, icona: "ph:briefcase", moto: "oscilla", colori: "bg-brand-surface text-brand-ink" },
+  extra: { sezioni: datiExtra, icona: "ph:sparkle", moto: "brilla", colori: "bg-brand-deep text-on-brand" },
+  setup: { sezioni: datiSetup, icona: "ph:desktop", moto: "solleva", colori: "bg-brand text-on-brand [--attenua:1]" },
+} as const;
+const { sezioni, icona, moto, colori } = varianti[tipo];
+const titolo = t(tipo);
+const sopra = t(`${tipo}Sopra`);
+const sotto = t(`${tipo}Sotto`);
 ---
 
 <div data-reveal class="personale grid">
@@ -26,12 +31,12 @@ const colori = carriera ? "bg-brand-surface text-brand-ink" : "bg-brand-deep tex
     class:list={["apri group flex items-center gap-4 rounded-(--frame-radius) px-5 py-4 text-left lg:gap-5 lg:px-6 lg:py-5", colori]}
   >
     <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-current/10">
-      <Icon name={carriera ? "ph:briefcase" : "ph:sparkle"} aria-hidden="true" class:list={["icona size-6", carriera ? "oscilla" : "brilla"]} />
+      <Icon name={icona} aria-hidden="true" class:list={["icona size-6", moto]} />
     </span>
     <span class="flex min-w-0 flex-1 flex-col gap-0.5">
       <span class="font-display text-[18px] leading-6 font-bold tracking-[-0.4px] lg:text-[20px]">{titolo}</span>
-      <span class="text-[14px] leading-5 opacity-80">
-        {carriera ? t("carrieraSotto") : t("extraSotto")}
+      <span class="text-[14px] leading-5 opacity-(--attenua,0.8)">
+        {sotto}
       </span>
     </span>
     <Icon
@@ -114,7 +119,7 @@ const colori = carriera ? "bg-brand-surface text-brand-ink" : "bg-brand-deep tex
     display: none;
   }
 
-  /* Hover solo di movimento: la valigetta si solleva e oscilla, le scintille ruotano e pulsano, la freccia scatta in avanti. */
+  /* Hover solo di movimento: la valigetta si solleva e oscilla, le scintille ruotano e pulsano, lo schermo si alza, la freccia scatta in avanti. */
   .apri .icona,
   .apri .freccia {
     transition: transform var(--molla);
@@ -129,6 +134,9 @@ const colori = carriera ? "bg-brand-surface text-brand-ink" : "bg-brand-deep tex
     }
     .apri:hover .brilla {
       transform: rotate(90deg) scale(1.12);
+    }
+    .apri:hover .solleva {
+      transform: translateY(-3px) scale(1.08);
     }
   }
   .apri:focus-visible .freccia {

@@ -56,7 +56,7 @@ const ui = {
   codice: { it: "Codice di questo progetto", en: "Source code of this project", es: "Código de este proyecto", fr: "Code de ce projet", de: "Code dieses Projekts" },
   suGithub: { it: "su GitHub", en: "on GitHub", es: "en GitHub", fr: "sur GitHub", de: "auf GitHub" },
   lingua: { it: "Lingua", en: "Language", es: "Idioma", fr: "Langue", de: "Sprache" },
-  carriera: { it: "Carriera.", en: "Career.", es: "Carrera.", fr: "Carrière.", de: "Laufbahn." },
+  carriera: { it: "Carriera", en: "Career", es: "Carrera", fr: "Carrière", de: "Laufbahn" },
   carrieraSopra: { it: "Percorso", en: "Journey", es: "Trayectoria", fr: "Parcours", de: "Werdegang" },
   carrieraSotto: {
     it: "Esperienze, studio e certificazioni.",
@@ -65,7 +65,7 @@ const ui = {
     fr: "Expérience, études et certifications.",
     de: "Erfahrung, Ausbildung und Zertifizierungen.",
   },
-  extra: { it: "Fuori dal codice.", en: "Beyond the code.", es: "Más allá del código.", fr: "Au-delà du code.", de: "Abseits des Codes." },
+  extra: { it: "Fuori dal codice", en: "Beyond the code", es: "Más allá del código", fr: "Au-delà du code", de: "Abseits des Codes" },
   extraSopra: { it: "Extra", en: "Extra", es: "Extra", fr: "Extra", de: "Extra" },
   extraSotto: {
     it: "Musica, film, videogiochi e altri interessi.",
@@ -73,6 +73,15 @@ const ui = {
     es: "Música, películas, videojuegos y otros intereses.",
     fr: "Musique, films, jeux vidéo et autres centres d’intérêt.",
     de: "Musik, Filme, Videospiele und weitere Interessen.",
+  },
+  setup: { it: "Setup", en: "Setup", es: "Setup", fr: "Setup", de: "Setup" },
+  setupSopra: { it: "Strumenti", en: "Toolkit", es: "Herramientas", fr: "Outils", de: "Werkzeuge" },
+  setupSotto: {
+    it: "Le skill di Claude Code, il software e la casa.",
+    en: "My Claude Code skills, software and home.",
+    es: "Mis skills de Claude Code, el software y la casa.",
+    fr: "Mes skills Claude Code, les logiciels et la maison.",
+    de: "Meine Claude-Code-Skills, Software und mein Zuhause.",
   },
   chiudi: { it: "Chiudi", en: "Close", es: "Cerrar", fr: "Fermer", de: "Schließen" },
   tornaIndietro: { it: "Torna indietro", en: "Go back", es: "Volver", fr: "Retour", de: "Zurück" },

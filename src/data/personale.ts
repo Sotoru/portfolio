@@ -39,8 +39,8 @@ export type VoceTimeline = {
   stack?: string;
   link?: Collegamento[];
 };
-/** icona: nome Phosphor (es. "ph:barbell"). */
-export type Voce = { cosa: Testo; icona: string };
+/** icona: nome Phosphor (es. "ph:barbell"). href: la voce diventa un link esterno; nota: una riga sotto il nome. */
+export type Voce = { cosa: Testo; icona: string; href?: string; nota?: Testo };
 export type Titolo = { nome: Testo; autore: string; copertina: ImageMetadata };
 export type Sezione = { titolo: Testo; voci: Voce[]; timeline?: VoceTimeline[]; anniVuoti?: boolean; titoli?: Titolo[]; quadrate?: boolean };
 
@@ -199,6 +199,61 @@ export const extra: Sezione[] = [
       { cosa: { it: "Domotica", en: "Home automation", es: "Domótica", fr: "Domotique", de: "Hausautomation" }, icona: "ph:house-line" },
       { cosa: { it: "Nutrizione", en: "Nutrition", es: "Nutrición", fr: "Nutrition", de: "Ernährung" }, icona: "ph:carrot" },
       { cosa: { it: "Palestra", en: "Gym", es: "Gimnasio", fr: "Musculation", de: "Fitnessstudio" }, icona: "ph:barbell" },
+    ],
+  },
+];
+
+// Skill e plugin installati in Claude Code (~/.claude), raggruppati per repository di origine.
+export const setup: Sezione[] = [
+  {
+    titolo: { it: "Skill per Claude Code", en: "Claude Code skills", es: "Skills para Claude Code", fr: "Skills pour Claude Code", de: "Skills für Claude Code" },
+    voci: [
+      {
+        cosa: "Matt Pocock",
+        nota: "tdd, code-review, grilling, to-spec",
+        icona: "ph:flow-arrow",
+        href: "https://github.com/mattpocock/skills",
+      },
+      {
+        cosa: "Emil Kowalski",
+        nota: { it: "animazioni, apple-design, break-ui", en: "animation, apple-design, break-ui", es: "animación, apple-design, break-ui", fr: "animation, apple-design, break-ui", de: "Animation, apple-design, break-ui" },
+        icona: "ph:wave-sine",
+        href: "https://github.com/emilkowalski/skills",
+      },
+      { cosa: "Modern Web Guidance", nota: "Google Chrome", icona: "ph:browser", href: "https://github.com/GoogleChrome/modern-web-guidance" },
+      { cosa: "Chrome DevTools MCP", nota: { it: "debug e Lighthouse", en: "debugging and Lighthouse", es: "depuración y Lighthouse", fr: "débogage et Lighthouse", de: "Debugging und Lighthouse" }, icona: "ph:magnifying-glass", href: "https://github.com/ChromeDevTools/chrome-devtools-mcp" },
+      { cosa: "Context7", nota: { it: "documentazione aggiornata", en: "up-to-date docs", es: "documentación al día", fr: "documentation à jour", de: "aktuelle Doku" }, icona: "ph:books", href: "https://github.com/upstash/context7" },
+      { cosa: "Fallow", nota: { it: "codice morto e duplicati", en: "dead code and duplicates", es: "código muerto y duplicados", fr: "code mort et doublons", de: "toter Code und Duplikate" }, icona: "ph:broom", href: "https://github.com/fallow-rs/fallow-skills" },
+      { cosa: "Storybook", nota: { it: "storie e componenti", en: "stories and components", es: "historias y componentes", fr: "stories et composants", de: "Stories und Komponenten" }, icona: "ph:book-open-text", href: "https://github.com/storybookjs/mcp" },
+      { cosa: "Ponytail", nota: { it: "il codice più corto", en: "the shortest code", es: "el código más corto", fr: "le code le plus court", de: "der kürzeste Code" }, icona: "ph:feather", href: "https://github.com/DietrichGebert/ponytail" },
+      { cosa: "Taste Skill", nota: "design-taste-frontend", icona: "ph:paint-brush", href: "https://github.com/leonxlnx/taste-skill" },
+      { cosa: "Frontend Design", nota: "Anthropic", icona: "ph:compass-tool", href: "https://github.com/anthropics/claude-plugins-official" },
+      { cosa: "Writing Code Comments", nota: "PostHog", icona: "ph:chat-text", href: "https://github.com/PostHog/posthog" },
+      { cosa: "Checklist Design", nota: { it: "review di design", en: "design reviews", es: "revisiones de diseño", fr: "revues de design", de: "Design-Reviews" }, icona: "ph:shield-check", href: "https://github.com/Checklist-Design/skills" },
+    ],
+  },
+  {
+    titolo: "Software",
+    voci: [
+      { cosa: "Orca", nota: { it: "agenti e worktree", en: "agents and worktrees", es: "agentes y worktrees", fr: "agents et worktrees", de: "Agenten und Worktrees" }, icona: "ph:terminal-window", href: "https://www.onorca.dev" },
+      { cosa: "ArtCraft", nota: "FigCraft, CADCraft, WordCraft, PdfCraft", icona: "ph:squares-four", href: "https://getartcraft.com" },
+      { cosa: "OrbStack", nota: { it: "container e VM Linux", en: "containers and Linux VMs", es: "contenedores y VM Linux", fr: "conteneurs et VM Linux", de: "Container und Linux-VMs" }, icona: "ph:shipping-container", href: "https://orbstack.dev" },
+      { cosa: "Obsidian", nota: { it: "note in Markdown", en: "notes in Markdown", es: "notas en Markdown", fr: "notes en Markdown", de: "Notizen in Markdown" }, icona: "ph:notebook", href: "https://obsidian.md" },
+    ],
+  },
+  {
+    titolo: { it: "Casa", en: "Home", es: "Casa", fr: "Maison", de: "Zuhause" },
+    voci: [
+      {
+        cosa: "Home Assistant",
+        nota: { it: "in una VM UTM su un Mac Studio M2 Max sempre acceso", en: "in a UTM VM on an always-on Mac Studio M2 Max", es: "en una VM de UTM en un Mac Studio M2 Max siempre encendido", fr: "dans une VM UTM sur un Mac Studio M2 Max toujours allumé", de: "in einer UTM-VM auf einem dauerhaft laufenden Mac Studio M2 Max" },
+        icona: "ph:house-line",
+        href: "https://www.home-assistant.io",
+      },
+      { cosa: "Ollama", nota: { it: "modelli in locale sullo stesso Mac", en: "local models on the same Mac", es: "modelos locales en el mismo Mac", fr: "modèles locaux sur le même Mac", de: "lokale Modelle auf demselben Mac" }, icona: "ph:brain", href: "https://ollama.com" },
+      { cosa: { it: "Luci", en: "Lights", es: "Luces", fr: "Lumières", de: "Licht" }, nota: { it: "4 faretti GU10, 2 lampadine, 3 strisce LED", en: "4 GU10 spots, 2 bulbs, 3 LED strips", es: "4 focos GU10, 2 bombillas, 3 tiras LED", fr: "4 spots GU10, 2 ampoules, 3 rubans LED", de: "4 GU10-Spots, 2 Lampen, 3 LED-Streifen" }, icona: "ph:lightbulb" },
+      { cosa: "Nanoleaf Shapes", nota: { it: "pannelli sopra la scrivania", en: "panels above the desk", es: "paneles sobre el escritorio", fr: "panneaux au-dessus du bureau", de: "Panels über dem Schreibtisch" }, icona: "ph:hexagon" },
+      { cosa: "Aqara FP2", nota: { it: "sensore di presenza", en: "presence sensor", es: "sensor de presencia", fr: "capteur de présence", de: "Präsenzsensor" }, icona: "ph:person-simple-walk" },
     ],
   },
 ];

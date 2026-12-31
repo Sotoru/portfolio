@@ -94,7 +94,7 @@ const periodo = (v: VoceTimeline) =>
                 ) : (
                   <span class="sr-only">{v.da}</span>
                 )}
-                {v.mese && <span class="text-caption -mt-1 opacity-80">{mese(v)}</span>}
+                {v.mese && <span class="text-caption -mt-1 opacity-(--attenua,0.8)">{mese(v)}</span>}
                 {v.testo && <p class="text-[14px] leading-5 opacity-90">{tr(v.testo, l)}</p>}
                 {v.stack && (
                   <ul class="flex flex-wrap gap-1.5" aria-label={t("tecnologie")}>

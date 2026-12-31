@@ -9,7 +9,7 @@ interface Props {
   sezioni: Sezione[];
 }
 const { sezioni } = Astro.props;
-const { l } = i18n(Astro.params);
+const { l, t } = i18n(Astro.params);
 ---
 
 {
@@ -18,16 +18,36 @@ const { l } = i18n(Astro.params);
       <Carosello titolo={tr(sezione.titolo, l)} titoli={sezione.titoli} quadrate={sezione.quadrate} />
     ) : (
       <section class="flex flex-col gap-4">
-        {sezioni.length > 1 && <h3 class="text-eyebrow border-b border-current/15 pb-3 opacity-80">{tr(sezione.titolo, l)}</h3>}
+        {sezioni.length > 1 && <h3 class="text-eyebrow border-b border-current/15 pb-3 opacity-(--attenua,0.8)">{tr(sezione.titolo, l)}</h3>}
         {sezione.timeline && <Timeline voci={sezione.timeline} anniVuoti={sezione.anniVuoti} />}
         {sezione.voci.length > 0 && (
           <ul class="grid grid-cols-2 gap-3 md:grid-cols-4">
             {sezione.voci.map((voce) => (
-              <li class="voce flex flex-col gap-3 rounded-(--card-radius) bg-current/7 p-4">
-                <span class="flex size-11 items-center justify-center rounded-2xl bg-current/10">
-                  <Icon name={voce.icona} aria-hidden="true" class="icona size-6" />
-                </span>
-                <span class="text-ui">{tr(voce.cosa, l)}</span>
+              <li class="grid">
+                {/* Con href la voce è un link: stesso riquadro, più la freccia e l'hover. */}
+                {(() => {
+                  const Tag = voce.href ? "a" : "div";
+                  return (
+                    <Tag
+                      href={voce.href}
+                      target={voce.href && "_blank"}
+                      rel={voce.href && "noopener noreferrer"}
+                      class:list={["voce flex flex-col gap-3 rounded-(--card-radius) bg-current/7 p-4", voce.href && "hover:bg-current/12"]}
+                    >
+                      <span class="flex items-start justify-between">
+                        <span class="flex size-11 items-center justify-center rounded-2xl bg-current/10">
+                          <Icon name={voce.icona} aria-hidden="true" class="icona size-6" />
+                        </span>
+                        {voce.href && <Icon name="ph:arrow-up-right" aria-hidden="true" class="size-4" />}
+                      </span>
+                      <span class="flex flex-col gap-1">
+                        <span class="text-ui">{tr(voce.cosa, l)}</span>
+                        {voce.nota && <span class="text-caption opacity-(--attenua,0.8)">{tr(voce.nota, l)}</span>}
+                      </span>
+                      {voce.href && <span class="sr-only">{t("nuovaScheda")}</span>}
+                    </Tag>
+                  );
+                })()}
               </li>
             ))}
           </ul>
