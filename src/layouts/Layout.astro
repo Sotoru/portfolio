@@ -13,8 +13,10 @@ interface Props {
   noindex?: boolean;
   /** Variabili di tema della pagina (es. il progetto): applicate a <body>, così anche footer e bordi le ereditano. */
   fondo?: string;
+  /** false per la 404: un solo file per tutte le lingue, quindi niente redirect di lingua (andrebbe su /en/404.html, che non esiste), hreflang né footer, che sarebbe solo in italiano. */
+  tradotta?: boolean;
 }
-const { title, description, fondo, pagina = "", noindex = false } = Astro.props;
+const { title, description, fondo, pagina = "", noindex = false, tradotta = true } = Astro.props;
 const { l, t } = i18n(Astro.params);
 // I social vogliono un URL assoluto: serve `site` in astro.config, altrimenti resta relativo.
 const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
@@ -28,7 +30,7 @@ const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#EFF2FB" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#050A14" media="(prefers-color-scheme: dark)" />
-    <script is:inline define:vars={{ lingue, l, pagina }}>
+    {tradotta && <script is:inline define:vars={{ lingue, l, pagina }}>
       // Prima visita su una pagina italiana: se il browser preferisce un'altra lingua del sito, si va lì.
       // Una scelta fatta dal selettore (salvata in "lingua") vince sempre; i crawler senza localStorage restano sull'italiano.
       try {
@@ -39,7 +41,7 @@ const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
           location.replace(`/${voluta}/${pagina}${location.hash}`);
         }
       } catch {}
-    </script>
+    </script>}
     <script is:inline>
       // Prima del primo disegno: applica il tema scelto in home, così non c'è un lampo del tema di sistema.
       try {
@@ -56,8 +58,8 @@ const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    {lingue.map((x) => <link rel="alternate" hreflang={x} href={indirizzo(x, pagina)} />)}
-    <link rel="alternate" hreflang="x-default" href={indirizzo("it", pagina)} />
+    {tradotta && lingue.map((x) => <link rel="alternate" hreflang={x} href={indirizzo(x, pagina)} />)}
+    {tradotta && <link rel="alternate" hreflang="x-default" href={indirizzo("it", pagina)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href={indirizzo(l, "manifest.webmanifest")} />
@@ -93,7 +95,7 @@ const og = Astro.site ? new URL("/og.png", Astro.site).href : "/og.png";
       >{t("saltaContenuto")}</a
     >
     <slot />
-    <Footer pagina={pagina} />
+    {tradotta && <Footer pagina={pagina} />}
     <script>
       import "../scripts/reveal";
       // Service worker solo in produzione: in sviluppo la cache nasconderebbe le modifiche.
